@@ -1,0 +1,106 @@
+#csce 160 tic tac toe practice
+#def functions that flip over squares 
+#main program to call functions and give turns
+
+#----------------- functions -----------------------
+def displayGame (gb):
+    #display 3X3 tic tac toe board
+    
+    print ("---------")
+    print("|", end ="")
+    print (gb[0][0], gb[0][1], gb[0][2], sep= "|", end="|\n")
+    print ("---------")
+    print("|", end ="")
+    print (gb[1][0], gb[1][1], gb[1][2], sep= "|", end="|\n")
+    print ("---------")
+    print("|", end ="")
+    print (gb[2][0], gb[2][1], gb[2][2], sep= "|", end="|\n")
+    
+def checkWin(gb):
+    #return True if X or O has won game
+    #return False otherwise
+    
+#check horizontals
+     if (gb[0][0] == gb[0][1] and gb[0][0] == gb[0][2] and gb[0][0] != " "):
+         return True 
+     if (gb[1][0] == gb[1][1] and gb[1][0] == gb[1][2] and gb[1][0] != " "):
+         return True 
+     if (gb[2][0] == gb[2][1] and gb[2][0] == gb[2][2] and gb[2][0] != " "):
+         return True 
+     
+     #check verticals
+     for c in range (0,3,1):
+         if (gb[0][c] == gb[1][c] and gb[0][c] == gb[2][c] and gb[0][c] != " "):
+             return True 
+         
+ #check diagonals
+     if (gb[0][0] == gb[1][1] and gb[0][0] == gb[2][2] and gb[0][0] != " "):
+        return True 
+     if (gb[0][2] == gb[1][1] and gb[0][2] == gb[2][0] and gb[0][2] != " "):
+        return True 
+
+     return False  
+
+def checkTie(gb,item):
+     #check for a tie
+     for r in range (0, len(gb),1):
+         for c in range (0,len(gb[r]),1):
+             if (gb [r][c] == item):
+                 return True
+             
+     return False 
+    
+#------------------ main ----------------------------
+def main():
+    board = [None] * 3
+    for i in range (len(board)):
+        board [i] = [None] * 3 
+    
+    for r in range (len(board)):
+        for c in range (len(board)):
+            board [r][c] = " "
+            
+    displayGame(board)
+    
+    while(True):
+    
+    #----------x's turn-------------  
+    
+        while(True):
+            #check if spot is empty during x's turn
+            row = int(input("X: please choose a row # "))
+            col = int(input("X: please choose a column # "))
+            if (board [row][col] == " "):
+                break
+            
+            #place an x in empty spot
+        board [row][col] = "X"
+        displayGame(board)
+        if (checkWin (board)):
+            print("X wins")
+            break
+            
+        #check if tie
+        if (checkTie(board," ") == False):
+            print("Game is a tie")
+            break
+            #------- O's turn --------------------
+            
+            #check if spot is empty during O's turn
+        while(True):
+            row = int(input("O: please choose a row # "))
+            col = int(input("O: please choose a column # "))
+            if (board [row][col] == " "):
+                break
+            
+        #place an O in empty spot
+        board [row][col] = "O"
+        displayGame (board)
+        
+    
+        if (checkWin (board)):
+            print("O wins")
+            break
+    
+       
+main()
